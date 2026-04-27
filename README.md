@@ -18,8 +18,15 @@ Make sure the following are installed on your machine:
 ```
 Python-MongoDB/
 ├── docker-compose.yml   # Defines the MongoDB Docker service
-├── mongo_client.py      # Python script with CRUD operations
+├── mongo_client.py      # Python script with CRUD operations (demo)
+├── myapi.py             # FastAPI application (DI wired)
+├── container.py         # dependency-injector container configuration
+├── repository/          # data access (PersonRepository)
+│   └── person_repository.py
+├── services/            # business logic (PersonService)
+│   └── person_service.py
 ├── requirements.txt     # Python dependencies
+├── .env                 # environment overrides (optional)
 └── README.md
 ```
 
