@@ -169,3 +169,44 @@ docker-compose down -v
 
 **VS Code does not detect the virtual environment**  
 - Press `Ctrl+Shift+P` → **Python: Select Interpreter** → select the one inside `./venv`.
+
+---
+
+## FastAPI application (API & Dependency Injection)
+
+This project also includes a FastAPI app in `myapi.py` which uses `dependency-injector` to wire a `PersonService` backed by a `PersonRepository` (MongoDB).
+
+Key endpoints:
+- `GET /` — list sample persons (first two)
+- `GET /person/{id}` — get person by id
+- `POST /person/{id}` — create person
+- `PUT /person/{id}` — update person
+- `DELETE /person/{id}` — delete person
+- `GET /get-person-byname?name=...` — lookup by name (case-insensitive)
+- `GET /health` — checks MongoDB connectivity
+
+Run the API (after starting MongoDB and activating the virtualenv):
+```bash
+uvicorn myapi:app --reload
+```
+
+The DI container is defined in `container.py`. The app wires providers during startup (lifespan) and endpoints receive the `PersonService` via `Depends(Provide[Container.person_service])`.
+
+## Tests
+
+- Tests are not included by default in this branch. If you add tests that rely on `httpx`/`httpcore` (used by FastAPI TestClient), prefer running them in Python 3.11/3.12. Newer Python (3.14) may be incompatible with some httpx/httpcore versions.
+- Recommended workflow for tests:
+  ```bash
+  # use a compatible Python version for tests
+  python3.11 -m venv .venv-test
+  source .venv-test/bin/activate
+  pip install -r requirements.txt
+  pip install pytest httpx
+  pytest -q
+  ```
+
+## Notes
+- `dependency-injector` is added to `requirements.txt` and used for service/repository wiring.
+- The FastAPI app uses a lifespan handler (not `@app.on_event`) to initialize and shutdown the DI container cleanly.
+- If the app prints warnings about seeding or wiring on startup, it means the DB or container initialization failed — check Docker and environment variables.
+

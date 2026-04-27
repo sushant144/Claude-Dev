@@ -1,12 +1,15 @@
 import os
+from dotenv import load_dotenv
 from pymongo import MongoClient
 from pymongo.errors import ConnectionFailure, ServerSelectionTimeoutError
 
+load_dotenv()
+
 MONGO_HOST = os.getenv("MONGO_HOST", "localhost")
 MONGO_PORT = int(os.getenv("MONGO_PORT", "27017"))
-MONGO_USER = os.getenv("MONGO_USER", "admin")
-MONGO_PASSWORD = os.getenv("MONGO_PASSWORD", "password")
-MONGO_DB = os.getenv("MONGO_DB", "testdb")
+MONGO_USER = os.getenv("MONGO_INITDB_ROOT_USERNAME", "admin")
+MONGO_PASSWORD = os.getenv("MONGO_INITDB_ROOT_PASSWORD", "password")
+MONGO_DB = os.getenv("MONGO_INITDB_DATABASE", "testdb")
 
 
 def get_client():
